@@ -12,6 +12,8 @@ function update --description "Update system packages and developer tooling"
         brew update; and brew upgrade; and brew cleanup
     end
 
+    type -q mise; and mise upgrade --bump
+
     type -q pipx; and pipx upgrade-all
 
     type -q fisher; and fisher update
