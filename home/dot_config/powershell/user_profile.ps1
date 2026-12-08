@@ -194,7 +194,7 @@ function ln {
 # Update system packages and developer tooling
 function Update-System {
     [CmdletBinding()]
-    param()
+    param([switch]$Discover)
 
     $useSudo = $null -ne (Get-Command sudo -ErrorAction SilentlyContinue)
 
@@ -213,11 +213,11 @@ function Update-System {
     if (Get-Command bun -ErrorAction SilentlyContinue) {
         Write-Host "==> bun" -ForegroundColor Cyan
         bun update -g --latest
-        bunx skills update -g
+        if ($Discover) { bunx skills update -g --discover } else { bunx skills update -g }
     }
 }
 
-function update { Update-System }
+function update { Update-System @args }
 
 # Chocolatey Profile
 $ChocolateyProfile = "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"

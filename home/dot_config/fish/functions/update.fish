@@ -1,4 +1,6 @@
 function update --description "Update system packages and developer tooling"
+    argparse discover -- $argv; or return 1
+
     if type -q apt
         sudo -v; or return 1
         sudo apt update -y
@@ -20,6 +22,11 @@ function update --description "Update system packages and developer tooling"
 
     if type -q bun
         bun update -g --latest
-        bunx skills update -g
+        # --discover also installs every skill a picked-subset source added, so it waits for a flag.
+        if set -q _flag_discover
+            bunx skills update -g --discover
+        else
+            bunx skills update -g
+        end
     end
 end
