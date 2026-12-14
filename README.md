@@ -62,6 +62,7 @@ I tuned the config to review agent output.
 | `<leader>dv` | Open [codediff](https://github.com/esmuellert/codediff.nvim). |
 | `<leader>gd` | Toggle the [mini.diff](https://github.com/nvim-mini/mini.diff) overlay. |
 | `<leader>yf`, `<leader>yp` | Copy the relative or the absolute path with a line reference, such as `src/app.ts#L42`, to paste into an agent prompt. |
+| `<leader>bd` | Delete the buffers no window shows. Buffers with unsaved changes stay. |
 
 Put machine-local plugins in `~/.config/nvim/lua/pungrumpy/plugins/local.lua`. chezmoi ignores that file.
 
