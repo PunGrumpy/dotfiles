@@ -84,7 +84,7 @@ local function yank_codeblock()
 	local last = math.max(vim.fn.line("v"), vim.fn.line("."))
 	local path = vim.fn.expand("%:."):gsub("\\", "/")
 	local lang = codeblock_lang[vim.bo.filetype] or vim.bo.filetype
-	local block = { ("```%s filename=\"%s\" line=%d"):format(lang, path, first) }
+	local block = { ('```%s filename="%s" line=%d'):format(lang, path, first) }
 	vim.list_extend(block, vim.api.nvim_buf_get_lines(0, first - 1, last, false))
 	table.insert(block, "```")
 	vim.fn.setreg("+", table.concat(block, "\n"))
