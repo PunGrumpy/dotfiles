@@ -42,6 +42,8 @@ opt.undofile = true
 opt.updatetime = 300
 opt.timeoutlen = 500
 opt.ttimeoutlen = 0
+-- Loads a project's .nvim.lua once :trust has approved it.
+opt.exrc = true
 
 opt.iskeyword:append("-")
 opt.path:append("**")
@@ -78,6 +80,9 @@ if vim.env.WSL_DISTRO_NAME then
 	}
 end
 
+-- Neovim 0.13 moved these out of ui2.enable() and rejects them there. 0.12 rejects them here.
+opt.messagesopt:append({ "maxheight:50", "timeout:5000" })
+
 require("vim._core.ui2").enable({
 	msg = {
 		targets = {
@@ -108,9 +113,8 @@ require("vim._core.ui2").enable({
 			wmsg = "msg",
 			typed_cmd = "cmd",
 		},
-		cmd = { height = 0.5 },
 		dialog = { height = 0.5 },
-		msg = { height = 0.3, timeout = 5000 },
+		msg = { height = 0.3 },
 		pager = { height = 0.5 },
 	},
 })

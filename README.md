@@ -52,7 +52,7 @@ Rex and Windows Terminal use GeistMono Nerd Font. Rex, tmux, Neovim, and the WSL
 
 ## Neovim
 
-The config needs Neovim 0.12 or later. The first start asks to confirm the plugin installs. [Mason](https://github.com/mason-org/mason.nvim) then installs the language servers and the formatters.
+The config needs Neovim 0.13 or later. The first start asks to confirm the plugin installs. [Mason](https://github.com/mason-org/mason.nvim) then installs the language servers and the formatters.
 
 I tuned the config to review agent output.
 
@@ -62,6 +62,7 @@ I tuned the config to review agent output.
 | `<leader>dv` | Open [codediff](https://github.com/esmuellert/codediff.nvim). |
 | `<leader>gd` | Toggle the [mini.diff](https://github.com/nvim-mini/mini.diff) overlay. |
 | `<leader>yf`, `<leader>yp` | Copy the relative or the absolute path with a line reference, such as `src/app.ts#L42`, to paste into an agent prompt. |
+| `<leader>bd` | Delete the buffers no window shows. Buffers with unsaved changes stay. |
 
 Put machine-local plugins in `~/.config/nvim/lua/pungrumpy/plugins/local.lua`. chezmoi ignores that file.
 

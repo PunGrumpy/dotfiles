@@ -136,7 +136,18 @@ local signs = { ERROR = "󰅚", WARN = "󰀪", INFO = "󰋽", HINT = "󰌶" }
 vim.diagnostic.config({
 	underline = true,
 	update_in_insert = false,
-	virtual_text = { spacing = 4, source = "if_many", prefix = "●" },
+	virtual_text = {
+		spacing = 4,
+		prefix = "●",
+		-- Names the rule, so a lint can be fixed or looked up without opening the float.
+		format = function(diagnostic)
+			local origin = diagnostic.source
+			if diagnostic.code then
+				origin = (origin and origin .. ": " or "") .. diagnostic.code
+			end
+			return origin and ("%s (%s)"):format(diagnostic.message, origin) or diagnostic.message
+		end,
+	},
 	severity_sort = true,
 	signs = {
 		text = {
