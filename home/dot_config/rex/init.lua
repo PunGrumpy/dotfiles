@@ -17,6 +17,7 @@ require("keybindings")
 require("lazygit")
 require("claude")
 require("copy_mode")
+require("open_directory")
 require("split_ssh")
 
 -- keyway: pick a host from Rex's palette, open it in a labelled tab. See keyway's docs/rex.md.
