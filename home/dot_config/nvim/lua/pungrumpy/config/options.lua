@@ -42,6 +42,8 @@ opt.undofile = true
 opt.updatetime = 300
 opt.timeoutlen = 500
 opt.ttimeoutlen = 0
+-- Loads a project's .nvim.lua once :trust has approved it.
+opt.exrc = true
 
 opt.iskeyword:append("-")
 opt.path:append("**")
