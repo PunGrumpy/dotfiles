@@ -52,7 +52,7 @@ Rex and Windows Terminal use GeistMono Nerd Font. Rex, tmux, Neovim, and the WSL
 
 ## Neovim
 
-The config needs Neovim 0.12 or later. The first start asks to confirm the plugin installs. [Mason](https://github.com/mason-org/mason.nvim) then installs the language servers and the formatters.
+The config needs Neovim 0.13 or later. The first start asks to confirm the plugin installs. [Mason](https://github.com/mason-org/mason.nvim) then installs the language servers and the formatters.
 
 I tuned the config to review agent output.
 
