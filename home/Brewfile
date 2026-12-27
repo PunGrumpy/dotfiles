@@ -18,7 +18,6 @@ brew "ghq"
 brew "git"
 brew "git-delta"
 brew "git-lfs"
-brew "d-kuro/tap/gwq"
 brew "helm"
 brew "httpie"
 brew "hub"
@@ -51,6 +50,9 @@ brew "wget"
 brew "zoxide"
 brew "hashicorp/tap/hcp"
 brew "hashicorp/tap/vault"
+
+# Casks for macOS and Linux
+cask "d-kuro/tap/gwq"
 
 if OS.mac?
   brew "dockutil"
