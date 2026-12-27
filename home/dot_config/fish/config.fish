@@ -4,15 +4,6 @@ set fish_greeting ""
 # Set terminal type
 set -gx TERM xterm-256color
 
-# Customize terminal title with directory name and SSH indicator
-function fish_title
-    set -l title (basename (pwd))
-    if test -n "$SSH_CONNECTION"
-        set title "$title (SSH) 👻"
-    end
-    echo -n "$title"
-end
-
 # Theme settings
 set -g theme_color_scheme terminal-dark
 set -g fish_prompt_pwd_dir_length 1
@@ -38,9 +29,6 @@ set -q git_branch_prefix; or set -g git_branch_prefix pungrumpy
 
 # Eza
 set -gx EZA_CONFIG_DIR $HOME/.config/eza
-
-# Docker Desktop
-fish_add_path -g --append $HOME/.docker/bin
 
 # Add custom bin directories to PATH
 set -gx PATH bin $PATH
@@ -70,6 +58,9 @@ set -gx PATH $GOPATH/bin $PATH
 
 # Cargo
 set -gx PATH $HOME/.cargo/bin $PATH
+
+# Blood
+set -gx PATH $HOME/.blood/bin $PATH
 
 # Load OS-specific configurations
 switch (uname)
