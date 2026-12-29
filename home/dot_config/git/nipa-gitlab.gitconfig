@@ -1,4 +1,8 @@
 [user]
   name = Pun Noppakorn (SRE)
   email = noppakorn@nipa.cloud
-  signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHmLZ/z8YAifvffM3dbFoxB2HFafCH2wz0K8O5XcFQQx
+  signingkey = ~/.ssh/id_ed25519-nipa-gitlab.pub
+[gpg "ssh"]
+  program = /usr/bin/ssh-keygen
+[core]
+  sshCommand = ssh -i ~/.ssh/id_ed25519-nipa-gitlab -o IdentitiesOnly=yes -o IdentityAgent=none
