@@ -1,0 +1,25 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Finder opens folders in list view
+defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
+
+defaults write com.apple.dock tilesize -int 61
+defaults write com.apple.dock minimize-to-application -bool true
+defaults write com.apple.dock show-recents -bool false
+
+# 1 turns a hot corner off
+for corner in tl tr bl br; do
+  defaults write com.apple.dock "wvous-$corner-corner" -int 1
+  defaults write com.apple.dock "wvous-$corner-modifier" -int 0
+done
+
+# 3 is the fastest speed System Settings offers. It applies after the next login.
+defaults write NSGlobalDomain com.apple.trackpad.scaling -float 3
+
+defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
+
+killall Finder Dock >/dev/null 2>&1 || true
+{{- end }}
