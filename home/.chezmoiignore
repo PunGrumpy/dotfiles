@@ -26,6 +26,7 @@ Session.vim
 .config/fish/functions/tide.fish
 
 # App state
+.config/git/local.gitconfig
 .config/lazygit/state.yml
 .config/tmux/plugins/
 .config/nvim/nvim-pack-lock.json
