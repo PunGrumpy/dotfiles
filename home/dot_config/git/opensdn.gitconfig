@@ -3,6 +3,6 @@
 [user]
   name = Noppakorn Kaewsalabnil
   email = hello@pungrumpy.com
-  signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICs23idqVZL4932L8mroN9ntgJCPymBJmblkz72h6EqZ
+  signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDmyX/NV/KdQ//6RSWXd/AdfKvIqu7TDC0oVcUGukVE/
 [gitreview]
   username = PunGrumpy
