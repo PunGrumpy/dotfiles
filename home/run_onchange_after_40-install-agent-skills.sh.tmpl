@@ -15,8 +15,8 @@ export GIT_SSH_COMMAND="$(git config --global core.sshCommand || echo ssh) -o Ba
 
 failed=0
 skill() { bunx skills add "$@" --global --yes --agent cursor </dev/null || failed=$((failed + 1)); }
-skill mattpocock/skills
-skill vercel-labs/agent-skills
+skill mattpocock/skills --skill grilling
+skill vercel-labs/agent-skills --skill writing-guidelines
 skill shadcn/improve
 skill vercel/turborepo
 skill millionco/react-doctor --skill react-doctor improve-react improve-threejs performance deslop
