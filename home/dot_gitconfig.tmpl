@@ -72,3 +72,6 @@
   path = ~/.config/git/opendev.gitconfig
 [includeIf "hasconfig:remote.*.url:**/**opensdn.io**/**"]
   path = ~/.config/git/opensdn.gitconfig
+# Settings for one machine only. git skips this file when it does not exist.
+[include]
+  path = ~/.config/git/local.gitconfig
