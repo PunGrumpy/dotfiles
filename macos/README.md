@@ -2,6 +2,8 @@
 
 ## Set up a new Mac
 
+`chezmoi apply` sets the Finder, Dock, hot corner, and trackpad preferences in `home/run_onchange_after_80-set-macos-defaults.sh.tmpl`. It sets them again only when that script changes, so a change in System Settings stays until then. The trackpad speed applies after the next login.
+
 Run these steps by hand after `chezmoi apply`:
 
 1. Download [Rex](https://www.superlogical.com/rex). Rex has no Homebrew cask.
