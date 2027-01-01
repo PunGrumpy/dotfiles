@@ -1,6 +1,9 @@
 function update --description "Update system packages and developer tooling"
     argparse discover -- $argv; or return 1
 
+    # Before brew: fisher 4 deletes every plugin when brew has removed the fish it runs in.
+    type -q fisher; and fisher update
+
     if type -q apt
         sudo -v; or return 1
         sudo apt update -y
@@ -17,8 +20,6 @@ function update --description "Update system packages and developer tooling"
     type -q mise; and mise upgrade --bump
 
     type -q pipx; and pipx upgrade-all
-
-    type -q fisher; and fisher update
 
     if type -q bun
         bun update -g --latest
